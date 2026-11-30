@@ -77,20 +77,16 @@
     padding: 0.55rem 0;
     -webkit-tap-highlight-color: transparent;
   }
-  #r-writing:checked ~ header nav label[for="r-writing"],
-  #r-podcasts:checked ~ header nav label[for="r-podcasts"] {
+  #r-writing:checked ~ header nav label[for="r-writing"] {
     color: var(--ink);
     border-bottom: 2px solid var(--red);
   }
-  #r-writing:focus-visible ~ header nav label[for="r-writing"],
-  #r-podcasts:focus-visible ~ header nav label[for="r-podcasts"] {
+  #r-writing:focus-visible ~ header nav label[for="r-writing"] {
     outline: 2px solid var(--red); outline-offset: 3px;
   }
-  nav .sep { color: var(--rule); margin: 0 0.75rem; }
   /* panels are switched by the radios above — no JavaScript involved */
-  #writing, #podcasts { display: none; }
-  #r-writing:checked ~ #writing,
-  #r-podcasts:checked ~ #podcasts { display: block; }
+  #writing { display: none; }
+  #r-writing:checked ~ #writing { display: block; }
   ul { list-style: none; margin-top: 2.2rem; }
   li.year {
     font-family: 'JetBrains Mono', monospace;
@@ -110,11 +106,6 @@
     font-size: 0.72rem;
     color: var(--faded);
     flex: 0 0 3.6rem;
-  }
-  .show {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--faded);
   }
   li.post a, li.post .title {
     color: var(--ink);
@@ -184,13 +175,10 @@
 </head>
 <body>
   <input class="tabin" type="radio" name="tab" id="r-writing" checked>
-  <input class="tabin" type="radio" name="tab" id="r-podcasts">
   <header>
     <h1>vasco queiros</h1>
     <nav>
       <span class="nw"><label for="r-writing">Writing</label><span class="sub" role="menu"><button data-f="all" class="on">All</button><button data-f="essay">Essays</button><button data-f="book">Books</button><button data-f="en">English</button><button data-f="pt">Portuguese</button></span></span>
-      <span class="sep">|</span>
-      <label for="r-podcasts">Podcasts</label>
     </nav>
   </header>
 
@@ -386,27 +374,6 @@
     <p class="count" id="wcount">172 pieces · 2011–2026</p>
   </section>
 
-  <section id="podcasts">
-    <ul>
-      <li class="year">2026</li>
-      <li class="post"><span class="date">Jul 7</span><a href="https://www.youtube.com/watch?v=Fc8S5kHihcI" target="_blank" rel="noopener">Asymptoting Happiness</a><span class="show">Unconditioned</span></li>
-      <li class="post"><span class="date">Jun 3</span><a href="https://themetagame.substack.com/p/53-vasco-queiros-nosilverv-facedoxing" target="_blank" rel="noopener">Facedoxing, Stream Entry and How to Avoid Psyops</a><span class="show">The Metagame</span></li>
-      <li class="year">2021</li>
-      <li class="post"><span class="date">Jun 17</span><a href="https://www.youtube.com/watch?v=sxtzstCeBZk&amp;t=3274s" target="_blank" rel="noopener">Posting and Vibing</a><span class="show">Reach Truth</span></li>
-    </ul>
-  </section>
-
-  <script>
-    // keep URL hash in sync with the active tab, and honor deep-links like /#podcasts
-    const tabIds = { 'r-writing': 'writing', 'r-podcasts': 'podcasts' };
-    for (const [rid, hash] of Object.entries(tabIds)) {
-      const r = document.getElementById(rid);
-      if (r) r.addEventListener('change', () => { if (r.checked) history.replaceState(null, '', '#' + hash); });
-    }
-    const h = location.hash.slice(1);
-    const entry = Object.entries(tabIds).find(([, v]) => v === h);
-    if (entry) { const r = document.getElementById(entry[0]); if (r) r.checked = true; }
-</script>
   <script>
     // Writing filters: All / Essays / Books / English / Portuguese
     (function(){
