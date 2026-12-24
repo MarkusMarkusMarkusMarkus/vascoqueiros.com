@@ -10,14 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
 <style>
-:root { --desk: #f8f9fa; --bg: #fff; --edge: #dadce0; --text: #1a1a1a; --muted: #666; color-scheme: light; }
-[data-theme="dark"] { --desk: #000; --bg: #000; --edge: transparent; --text: #fff; --muted: #999; color-scheme: dark; }
+:root { --bg: #fff; --text: #1a1a1a; --muted: #666; color-scheme: light; }
+[data-theme="dark"] { --bg: #000; --text: #fff; --muted: #999; color-scheme: dark; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.55; color: var(--text); background: var(--desk); padding: 28px 16px 48px; }
+body { font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.55; color: var(--text); background: var(--bg); position: relative; min-height: 100vh; min-height: 100svh; }
 .nb { white-space: nowrap; }
-.sheet { position: relative; display: flex; flex-direction: column; max-width: 816px; min-height: 1056px; margin: 0 auto; padding: 96px 96px 40px; background: var(--bg); border: 1px solid var(--edge); }
-main { flex: 1; }
-footer { margin-top: 56px; text-align: right; }
+.sheet { max-width: 672px; margin: 0 auto; padding: 96px 24px 88px; }
+footer { position: absolute; right: 1.6rem; bottom: 1.3rem; }
 h1 { font-size: 2rem; font-weight: 500; line-height: 1.5; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--muted); }
@@ -37,8 +36,7 @@ details { margin-top: 36px; }
 summary { cursor: pointer; padding: 12px 0; }
 h2 { font-size: 1.1rem; font-weight: 500; margin: 26px 0 4px; }
 .cv li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; font-size: 18px; padding: 3px 0; }
-@media (max-width: 760px) { .sheet { padding-inline: 56px; } }
-@media (max-width: 600px) { body { padding: 0; background: var(--bg); } .sheet { min-height: 100vh; min-height: 100svh; padding: 64px 20px 28px; border: 0; } .rows { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 600px) { .sheet { padding: 64px 20px 80px; } .rows { grid-template-columns: 1fr; gap: 18px; } }
 </style>
 </head>
 <body>
