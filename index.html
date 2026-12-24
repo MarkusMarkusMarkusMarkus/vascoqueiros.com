@@ -18,15 +18,16 @@
 html { scrollbar-gutter: stable; }
 body { font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.55; color: var(--text); background: var(--bg); position: relative; min-height: 100vh; min-height: 100svh; }
 .nb { white-space: nowrap; }
-.sheet { max-width: 816px; margin: 0 auto; padding: clamp(88px, 17vh, 190px) 24px 88px; }
+.sheet { max-width: calc(clamp(768px, 68vw, 1240px) + 48px); margin: 0 auto; padding: clamp(88px, 17vh, 190px) 24px 88px; }
 /* #theme and footer: same position, size and font as on vascoqueiros.pt. Change both sites together. */
 footer { position: fixed; right: 15px; bottom: 16px; line-height: 20px; }
-/* The font holds only the letters of the name. 5.664em is the width of its ink, so the name spans the columns below at any width. */
+/* The font holds only the letters of the name. 5.664em is the width of its ink, so 17.65cqw would span the columns below exactly.
+   It is set about 1% wider, half on each side, because the pointed "v" and the round "s" look short when they stop on the line. */
 .name { container-type: inline-size; }
-h1 { font-family: 'Name', 'Inter Tight', Helvetica, Arial, sans-serif; font-size: 17.742cqw; font-weight: 500; line-height: 1; letter-spacing: -.035em; white-space: nowrap; margin-left: -.01em; }
+h1 { font-family: 'Name', 'Inter Tight', Helvetica, Arial, sans-serif; font-size: 17.85cqw; font-weight: 500; line-height: 1; letter-spacing: -.035em; white-space: nowrap; margin-left: calc(-.01em - .5cqw); }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { text-decoration-color: currentColor; }
-.top { margin-bottom: clamp(16px, 3vw, 30px); }
+.top { margin-bottom: clamp(16px, 2.6vw, 44px); }
 footer a, .when { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); }
 footer a { display: block; padding: 0 6px; font-size: 13px; background: var(--bg); text-decoration: none; }
 footer a:hover { color: var(--text); }
@@ -45,7 +46,7 @@ summary { cursor: pointer; width: fit-content; padding: 12px 24px 12px 0; font-f
 summary:hover { color: var(--text); }
 h2 { font-size: 1.1rem; font-weight: 500; margin: 26px 0 4px; }
 .cv li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; font-size: 18px; padding: 3px 0; }
-@media (max-width: 600px) { .sheet { padding: 76px 24px 80px; } .lede { font-size: 19px; } .rows { grid-template-columns: 1fr; gap: 18px; } body:has(details[open]) footer { position: absolute; } }
+@media (max-width: 600px) { .sheet { padding: 76px 24px 80px; } .top { margin-bottom: 14px; } .lede { font-size: 19px; } .rows { grid-template-columns: 1fr; gap: 18px; } body:has(details[open]) footer { position: absolute; } }
 </style>
 </head>
 <body>
