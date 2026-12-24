@@ -13,19 +13,22 @@
 :root { --bg: #fff; --text: #1a1a1a; --muted: #666; --line: #c9c9c9; color-scheme: light; }
 [data-theme="dark"] { --bg: #000; --text: #fff; --muted: #999; --line: #555; color-scheme: dark; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
 body { font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.55; color: var(--text); background: var(--bg); position: relative; min-height: 100vh; min-height: 100svh; }
 .nb { white-space: nowrap; }
 .sheet { max-width: 672px; margin: 0 auto; padding: clamp(96px, 20vh, 220px) 24px 88px; }
-footer { position: absolute; right: 1.6rem; bottom: 1.3rem; }
+/* #theme and footer: same position, size and font as on vascoqueiros.pt. Change both sites together. */
+footer { position: fixed; right: 15px; bottom: 16px; line-height: 20px; }
 h1 { font-size: 2rem; font-weight: 500; line-height: 1.5; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { text-decoration-color: currentColor; }
 .top { margin-bottom: 12px; }
 footer a, .when { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); }
-footer a { text-decoration: none; }
+footer a { display: block; padding: 0 6px; font-size: 13px; background: var(--bg); text-decoration: none; }
 footer a:hover { color: var(--text); }
-#theme { position: absolute; top: .8rem; right: .8rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: var(--text); background: none; border: 0; cursor: pointer; }
-#theme svg { width: 1.1rem; height: 1.1rem; }
+#theme { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--text); background: none; border: 0; cursor: pointer; }
+#theme svg { width: 18px; height: 18px; }
+.moon { transform: translateX(2.25px); }
 .sun, [data-theme="dark"] .moon { display: none; }
 [data-theme="dark"] .sun { display: block; }
 ul { list-style: none; }
@@ -39,7 +42,7 @@ summary::marker { font-size: .7em; }
 summary:hover { color: var(--muted); }
 h2 { font-size: 1.1rem; font-weight: 500; margin: 26px 0 4px; }
 .cv li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; font-size: 18px; padding: 3px 0; }
-@media (max-width: 600px) { .sheet { padding: 64px 20px 80px; } .rows { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 600px) { .sheet { padding: 64px 20px 80px; } .rows { grid-template-columns: 1fr; gap: 18px; } body:has(details[open]) footer { position: absolute; } }
 </style>
 </head>
 <body>
