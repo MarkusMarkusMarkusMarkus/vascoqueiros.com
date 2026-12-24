@@ -40,8 +40,7 @@ a:hover { color: var(--muted); }
   .bar { display: flex; align-items: center; gap: .9rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; white-space: nowrap; }
   .bar a { color: var(--muted); text-decoration: none; border: 0; border-bottom: 1px solid transparent; padding: .1rem 0; }
   .bar a:hover { color: var(--text); }
-  .bar a[aria-current] { color: var(--text); border-color: var(--text); }
-  .bar button { width: 2.4rem; height: 2.4rem; margin-right: -.6rem; display: grid; place-items: center; color: var(--text); background: none; border: 0; cursor: pointer; }
+  .bar button { width: 2.4rem; height: 2.4rem; position: absolute; top: .8rem; right: .8rem; display: grid; place-items: center; color: var(--text); background: none; border: 0; cursor: pointer; }
   .bar svg { width: 1.1rem; height: 1.1rem; }
   .bar .sun, [data-theme="dark"] .bar .moon { display: none; }
   [data-theme="dark"] .bar .sun { display: block; }
@@ -55,7 +54,6 @@ header { margin-bottom: 32px; }
 <header class="top">
   <h1>vasco queiros</h1>
   <div class="bar">
-        <a href="https://vascoqueiros.com/" aria-current="page">.com</a>
         <a href="https://vascoqueiros.pt/">.pt</a>
         <button type="button" id="theme" aria-label="Black / white" title="Black / white">
           <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
