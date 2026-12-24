@@ -4,105 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vasco queiros</title>
+<meta name="description" content="Vasco Queiros, independent researcher.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
 <style>
-:root { --bg: #faf9f7; --text: #1a1a1a; --muted: #666; color-scheme: light; }
-[data-theme="dark"] { --bg: #000; --text: #fff; --muted: #999; color-scheme: dark; }
+:root { --desk: #f8f9fa; --bg: #fff; --edge: #dadce0; --text: #1a1a1a; --muted: #666; color-scheme: light; }
+[data-theme="dark"] { --desk: #000; --bg: #000; --edge: transparent; --text: #fff; --muted: #999; color-scheme: dark; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 18px;
-  line-height: 1.65;
-  color: var(--text);
-  background: var(--bg);
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 80px 24px 120px;
-}
-.section { margin-top: 32px; }
-.section:first-child { margin-top: 0; }
-.section-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.section-content { font-size: 18px; line-height: 1.6; color: var(--text); }
-.section-content + .section-content { margin-top: 4px; }
-a { color: var(--text); text-decoration: none; }
-a:hover { color: var(--muted); }
-
-  .bar { display: flex; align-items: center; gap: .9rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; white-space: nowrap; }
-  .bar a { color: var(--muted); text-decoration: none; border: 0; border-bottom: 1px solid transparent; padding: .1rem 0; }
-  .bar a:hover { color: var(--text); }
-  .bar button { width: 2.4rem; height: 2.4rem; position: absolute; top: .8rem; right: .8rem; display: grid; place-items: center; color: var(--text); background: none; border: 0; cursor: pointer; }
-  .bar svg { width: 1.1rem; height: 1.1rem; }
-  .bar .sun, [data-theme="dark"] .bar .moon { display: none; }
-  [data-theme="dark"] .bar .sun { display: block; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+body { font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.55; color: var(--text); background: var(--desk); padding: 28px 16px 48px; }
+.nb { white-space: nowrap; }
+.sheet { position: relative; display: flex; flex-direction: column; max-width: 816px; min-height: 1056px; margin: 0 auto; padding: 96px 96px 40px; background: var(--bg); border: 1px solid var(--edge); }
+main { flex: 1; }
+footer { margin-top: 56px; text-align: right; }
 h1 { font-size: 2rem; font-weight: 500; line-height: 1.5; }
-header { margin-bottom: 32px; }
-@media (max-width: 600px) { body { padding: 48px 20px 80px; } }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--muted); }
+.top { margin-bottom: 12px; }
+footer a, summary, .when { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); }
+footer a:hover, summary:hover { color: var(--text); }
+#theme { position: absolute; top: .8rem; right: .8rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: var(--text); background: none; border: 0; cursor: pointer; }
+#theme svg { width: 1.1rem; height: 1.1rem; }
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: block; }
+ul { list-style: none; }
+.lede { margin-bottom: 40px; }
+.rows { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 30px 28px; }
+dt { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); }
+dd { font-size: 18px; }
+details { margin-top: 36px; }
+summary { cursor: pointer; padding: 12px 0; }
+h2 { font-size: 1.1rem; font-weight: 500; margin: 26px 0 4px; }
+.cv li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; font-size: 18px; padding: 3px 0; }
+@media (max-width: 760px) { .sheet { padding-inline: 56px; } }
+@media (max-width: 600px) { body { padding: 0; background: var(--bg); } .sheet { min-height: 100vh; min-height: 100svh; padding: 64px 20px 28px; border: 0; } .rows { grid-template-columns: 1fr; gap: 18px; } }
 </style>
 </head>
 <body>
+<div class="sheet">
 <header class="top">
   <h1>vasco queiros</h1>
-  <div class="bar">
-        <a href="https://vascoqueiros.pt/">.pt</a>
-        <button type="button" id="theme" aria-label="Black / white" title="Black / white">
-          <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        </button>
-      </div>
+  <button type="button" id="theme" aria-label="Black / white">
+    <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
 </header>
-<div class="section">
-  <div class="section-label">Grants</div>
-  <div class="section-content">Emergent Ventures, <a href="https://kanro.fi/">Kanro</a></div>
+<main>
+<p class="lede">Independent researcher.</p>
+<div class="rows">
+  <dl><dt>Working with me</dt><dd><a href="https://rivalvoices.substack.com/p/my-work-with-chris-lakin">What it’s like</a></dd></dl>
+  <dl><dt>Grants</dt><dd><a href="https://www.mercatus.org/emergent-ventures">Emergent Ventures</a>, <a href="https://kanro.fi/">Kanro</a></dd></dl>
+  <dl><dt>Residencies</dt><dd><a href="https://rivalvoices.substack.com/p/30-days-of-writing-my-inkhaven-experience">Inkhaven</a>, <span class="nb">Mentor @ <a href="https://www.inscribe-residency.com/">Inscribe</a></span></dd></dl>
+  <dl><dt>Essays</dt><dd><a href="https://rivalvoices.substack.com/">Substack</a></dd></dl>
+  <dl><dt>X</dt><dd>35k+</dd></dl>
+  <dl><dt>Contact</dt><dd><a href="#" id="email">email</a></dd></dl>
 </div>
-<div class="section">
-  <div class="section-label">Residencies</div>
-  <div class="section-content">
-    <a href="https://www.inkhaven.blog/">Inkhaven</a>,
-    <a href="https://www.inscribe-residency.com/">Inscribe (Mentor)</a>
-  </div>
-</div>
-  <div class="section">
-  <div class="section-label">Books</div>
-  <div class="section-content"><a href="https://rivalvoices.gumroad.com/l/woNSN">Not Even Draft</a>, <a href="https://rivalvoices.gumroad.com/l/desdurmimentos">Desdurmimentos</a>, <a href="https://rivalvoices.gumroad.com/l/ags">Alignment Gone Strange</a></div>
-</div>
-<div class="section">
-  <div class="section-label">Essays</div>
-  <div class="section-content"><a href="https://rivalvoices.wordpress.com/">Wordpress</a>, <a href="https://rivalvoices.substack.com/">Substack</a></div>
-</div>
-<div class="section">
-  <div class="section-label">Research</div>
-  <div class="section-content"><a href="https://docs.google.com/document/d/14Udqq5tcQr2Dn6Ohtb5t5DqHf1qf7qKpn8ZcAokk20k/edit?tab=t.0">Glossary</a>, <a href="https://www.type1type2.com/">Type1Type2</a>, <a href="http://wrongwater.com/">Wrongwater</a>, <a href="https://catchingup.now/">CatchingUp</a>, <a href="https://livetext.wtf/">Livetext</a></div>
-</div>
-<div class="section">
-  <div class="section-label">Concepts</div>
-  <div class="section-content"><a href="https://nosilverv.com/concepts/commit.html">Commit</a>, <a href="https://nosilverv.com/concepts/cfap.html">CFAP</a>, <a href="https://nosilverv.com/concepts/the-crossing.html">The Crossing</a>, <a href="https://nosilverv.com/concepts/ppt-dharma.html">PPT Dharma</a></div>
-</div>
-<div class="section">
-  <div class="section-label">Work</div>
-  <div class="section-content">Leverage Research, <a href="https://reserve.org/">Reserve Protocol</a>, <a href="https://rivalvoices.substack.com/p/my-work-with-chris-lakin">Consulting</a></div>
-</div>
-<div class="section">
-  <div class="section-label">Misc.</div>
-  <div class="section-content">National Junior Weightlifting Champion — Portugal (2007)</div>
-  <div class="section-content">LessWrong Meetup Organizer — Vienna (2012)</div>
+<details class="cv">
+  <summary>CV</summary>
+  <h2>Grants and residencies</h2>
+  <ul>
+    <li><span class="when">2026</span><span><a href="https://kanro.fi/">Kanro</a>, grantee</span></li>
+    <li><span class="when">2026</span><span><a href="https://www.inscribe-residency.com/">Inscribe</a>, mentor</span></li>
+    <li><span class="when">2025</span><span><a href="https://www.inkhaven.blog/">Inkhaven</a>, writer in residence</span></li>
+    <li><span class="when">2020–2023</span><span>Emergent Ventures, two grants</span></li>
+  </ul>
+  <h2>Work</h2>
+  <ul>
+    <li><span class="when">2019–now</span><span>Independent researcher, writer and consultant</span></li>
+    <li><span class="when">2024–2025</span><span>Palladium Magazine, correspondent</span></li>
+    <li><span class="when">2020–2023</span><span>ThreadHelper, co-founder</span></li>
+    <li><span class="when">2017–2019</span><span><a href="https://reserve.org/">Reserve</a>, founding team</span></li>
+    <li><span class="when">2015–2017</span><span>Leverage Research, research fellow in psychology</span></li>
+  </ul>
+  <h2>Books</h2>
+  <ul>
+    <li><span class="when">2026</span><span><a href="https://rivalvoices.gumroad.com/l/ags">Alignment Gone Strange</a></span></li>
+    <li><span class="when">2022</span><span><a href="https://rivalvoices.gumroad.com/l/desdurmimentos">Desdurmimentos</a></span></li>
+    <li><span class="when">2020</span><span><a href="https://rivalvoices.gumroad.com/l/woNSN">Not Even Draft</a></span></li>
+  </ul>
+  <h2>Education</h2>
+  <ul><li><span class="when">2012–2015</span><span>University of Vienna, MSc in Cognitive Science</span></li></ul>
+  <h2>Misc.</h2>
+  <ul>
+    <li><span class="when">2012</span><span>LessWrong Meetup Organizer, Vienna</span></li>
+    <li><span class="when">2007</span><span>National Junior Weightlifting Champion, Portugal</span></li>
+  </ul>
+</details>
+</main>
+<footer><a href="https://vascoqueiros.pt/">.pt</a></footer>
 </div>
 <script>
-document.getElementById('theme').addEventListener('click', () => {
-  const dark = document.documentElement.dataset.theme !== 'dark';
-  if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-  try { localStorage.theme = dark ? 'dark' : 'light'; } catch (e) {}
-});
+{
+  const root = document.documentElement;
+  // assembled here so scrapers reading the HTML see no address
+  document.getElementById('email').href = 'mailto:' + 'vascoqueiros' + String.fromCharCode(64) + 'gmail.com';
+  document.getElementById('theme').addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.theme = root.dataset.theme; } catch (e) {} });
+}
 </script>
 </body>
 </html>
